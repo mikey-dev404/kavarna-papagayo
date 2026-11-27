@@ -361,3 +361,106 @@ body.nav-open .site-header{z-index:170}
   body.nav-open .footer{padding-bottom:82px}
 }
 body.nav-open .mobile-call{display:none !important}
+
+/* =========================================================
+   2026 SIGNATURE SHIFT — electric blue sampled from the neon
+   Funky: offset shadows, tilted arches, acid + pink accents.
+   ========================================================= */
+:root{
+  --neon:#00e5f0;
+  --neon-core:#63f7fb;
+  --blue:#00c9d6;
+  --blue-ink:#006c78;
+  --blue-deep:#004f59;
+  --pink:#ff4f9a;
+  --pink-ink:#b01e5e;
+  --acid:#d7f45a;
+  --mango:var(--neon);
+  --mango-2:var(--blue);
+  --papaya:var(--pink);
+  --papaya-ink:var(--blue-ink);
+  --papaya-deep:var(--neon);
+  --papaya-text:var(--blue-ink);
+  --lime:var(--acid);
+}
+::selection{background:var(--neon);color:var(--jungle)}
+:focus-visible{outline-color:var(--blue-ink)}
+.dot{background:var(--neon);box-shadow:0 0 0 4px rgba(0,229,240,.18)}
+.announce__phone{color:var(--neon)}
+.brand__sub{color:var(--blue-ink)}
+.nav a:after{background:var(--pink-ink)}
+.nav a:hover,.nav a:focus-visible{color:var(--blue-ink)}
+.btn--mango{background:var(--neon);color:var(--jungle);box-shadow:5px 5px 0 var(--pink-ink)}
+.btn--mango:hover{background:var(--acid);color:var(--jungle);box-shadow:8px 8px 0 var(--pink-ink);transform:translate(-2px,-2px)}
+.btn--outline{border-color:var(--blue-ink);color:var(--blue-ink)}
+.btn--outline:hover{background:var(--jungle);border-color:var(--jungle);color:var(--cream-2)}
+.header__cta{background:var(--neon);color:var(--jungle);box-shadow:3px 3px 0 var(--pink-ink)}
+.header__cta:hover{background:var(--acid);box-shadow:5px 5px 0 var(--pink-ink)}
+.kicker{color:var(--blue-ink)}
+.kicker>span{background:var(--pink-ink)}
+.kicker--light{color:rgba(255,247,234,.78)}
+.kicker--light>span{background:var(--neon)}
+.hero:before{background-image:radial-gradient(rgba(0,108,120,.16) 1px,transparent 1px)}
+.hero__glow{background:radial-gradient(circle,rgba(0,229,240,.38),transparent 65%)}
+.hero h1 em,.section h2 em,.visit h2 em{color:var(--blue-ink);text-shadow:3px 3px 0 rgba(255,79,154,.28)}
+.hero h1 em{background-image:linear-gradient(transparent 64%,rgba(0,229,240,.72) 64%,rgba(0,229,240,.72) 96%,transparent 96%);padding:0 .03em}
+.hero__scroll{color:var(--blue-ink)}
+.hero__scroll:hover{color:var(--jungle)}
+.hero--studio .hero__media-bg{background:var(--pink-ink);transform:rotate(1.2deg)}
+.hero--studio .hero__frame{box-shadow:9px 9px 0 var(--neon)}
+.arch{border-color:var(--neon);box-shadow:8px 8px 0 rgba(176,30,94,.85),0 28px 46px -30px rgba(42,23,18,.5);transform-origin:center}
+.arch--coffee{transform:rotate(-2.2deg)}
+.arch--cocktail{transform:rotate(1.8deg)}
+.arch--dessert{transform:rotate(-1.4deg)}
+.sticker{background:var(--neon);color:var(--jungle);border:1px solid var(--jungle);box-shadow:3px 3px 0 var(--pink-ink)}
+.sticker--hero{background:var(--pink-ink);color:var(--cream-2);box-shadow:4px 4px 0 var(--neon)}
+.sticker--alt{background:var(--acid);color:var(--jungle)}
+.sticker--night{background:var(--neon);color:var(--jungle)}
+.marquee{background:var(--neon);color:var(--jungle);border-block-color:var(--jungle)}
+.marquee__track i{background:var(--pink-ink)}
+.section--dark h2 em{color:var(--neon)}
+.reason{border-color:var(--jungle);box-shadow:4px 4px 0 rgba(0,229,240,.55)}
+.reason:hover{box-shadow:7px 7px 0 rgba(255,79,154,.65)}
+.reason__icon{background:var(--neon);color:var(--jungle)}
+.reason__icon--cocktail{background:var(--pink-ink);color:var(--cream-2)}
+.reason__icon--choco{background:var(--acid);color:var(--jungle)}
+.reason__tag{color:var(--blue-ink)}
+.menu-card{border-color:rgba(0,229,240,.34)}
+.menu-card__num,.menu-card__sub{color:var(--neon)}
+.menu-card li:before{background:var(--pink)}
+.menu-card--choco{background:var(--acid);border-color:var(--acid)}
+.menu-card--choco h3{color:var(--jungle)}
+.menu-card--choco .menu-card__num,.menu-card--choco .menu-card__sub{color:var(--blue-ink)}
+.menu-card--choco li{color:rgba(11,59,46,.82)}
+.menu-card--choco li:before{background:var(--pink-ink)}
+.night h2 em{color:var(--neon)}
+.night__list span{color:var(--neon)}
+.gallery__item{border:2px solid var(--neon);box-shadow:6px 6px 0 rgba(255,79,154,.55)}
+.events{background:var(--neon);color:var(--jungle);background-image:repeating-linear-gradient(45deg,rgba(11,59,46,.07) 0 9px,transparent 9px 18px)}
+.events .kicker{color:var(--jungle)}
+.events .kicker>span{background:var(--pink-ink)}
+.events h2{color:var(--jungle)}
+.events h2 em{color:var(--pink-ink);text-shadow:none;background:none}
+.events__copy p:last-child{color:rgba(11,59,46,.8)}
+.events__card{background:var(--cream-2)}
+.events__label{color:var(--blue-ink)}
+.events__links a{border-bottom-color:var(--blue-ink)}
+.visit__address span,.visit__contacts span{color:var(--blue-ink)}
+.visit__card .kicker--light{color:var(--neon)}
+.visit__card .kicker--light>span{background:var(--neon)}
+.footer{border-top:5px solid var(--neon)}
+.brand--footer .brand__sub{color:var(--neon)}
+.footer__col h3{color:var(--neon)}
+.footer__col a:hover{color:var(--neon)}
+.mobile-call{background:var(--neon);border-color:var(--jungle);box-shadow:4px 4px 0 var(--pink-ink)}
+.status__dot{background:var(--pink)}
+.status.is-open .status__dot{background:var(--acid);box-shadow:0 0 0 4px rgba(215,244,90,.16)}
+.status--light .status__dot{background:var(--neon)}
+.status--light.is-open .status__dot{background:var(--acid)}
+.nav.is-open a:hover{color:var(--neon)}
+body.nav-open .brand__sub{color:var(--neon)}
+@media (max-width:940px){
+  .arch--coffee{transform:rotate(-1.2deg)}
+  .arch--cocktail{transform:rotate(1deg)}
+  .arch--dessert{transform:rotate(-.8deg)}
+}

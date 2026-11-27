@@ -20,6 +20,7 @@ Brezplačen prvi predlog spletne strani za **Papagayo Cocktail Bar & Choco**, Go
 ## Kaj je v predlogu
 
 - Enostranska, odzivna predstavitvena stran v slovenščini.
+- Vizualna smer: papirnata osnova, globoka zelena in **električna modra, izvzeta iz neona**; pink in lime kot začimbi, poševni loki, offset sence in stickerji.
 - Zgodba “kava čez dan, koktajli zvečer, čokolada vedno”.
 - Kratek pregled ponudbe: kava, koktajli, hrana, sladice.
 - Nočni utrip lokala z obstoječo neonsko fotografijo.

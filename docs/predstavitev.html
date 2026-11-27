@@ -7,7 +7,7 @@
 <style>
   :root{
     --cream:#f8ead6;--cream2:#fff7ea;--jungle:#0b3b2e;--deep:#072a20;
-    --mango:#f4b33d;--papaya:#a8321d;--papaya-text:#c9472e;--lime:#c8d96b;
+    --mango:#00e5f0;--papaya:#00c9d6;--papaya-text:#006c78;--lime:#d7f45a;--pink:#ff4f9a;--pink-ink:#b01e5e;
     --cocoa:#2a1712;--muted:#7d6b5d;--line:rgba(11,59,46,.18);--line2:rgba(255,247,234,.2);
     --disp:'Bricolage Grotesque',sans-serif;--body:'DM Sans',sans-serif;--serif:'Instrument Serif',serif;
   }
@@ -45,10 +45,10 @@
   .browser__bar i{width:6px;height:6px;border-radius:50%;background:#c5b6a2;display:block}
   .browser__url{margin-left:7px;font-size:7px;color:#89786a}
   .browser img{display:block;width:100%;height:auto}
-  .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 40px -28px rgba(42,23,18,.4)}
+  .shot{border-radius:10px;overflow:hidden;border:2px solid var(--neon);background:#fff;box-shadow:6px 6px 0 rgba(255,79,154,.4)}
   .shot img{display:block;width:100%;height:auto}
   .dark .shot{border-color:var(--line2);box-shadow:0 28px 45px -28px rgba(0,0,0,.6)}
-  .sticker{display:inline-flex;align-items:center;background:var(--mango);color:var(--jungle);border-radius:30px;padding:8px 13px;font-size:8px;font-weight:800;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-4deg);box-shadow:0 8px 18px -14px rgba(42,23,18,.4)}
+  .sticker{display:inline-flex;align-items:center;background:var(--mango);color:var(--jungle);border:1px solid var(--jungle);border-radius:30px;padding:8px 13px;font-size:8px;font-weight:800;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--pink-ink)}
   .swatch{height:64px;border-radius:6px;border:1px solid rgba(42,23,18,.08)}
   .sw{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .sw__meta{display:flex;justify-content:space-between;gap:6px;font-size:8px;font-weight:700;padding-top:5px;color:var(--muted)}
@@ -91,7 +91,7 @@
   .dark .fact{border-color:var(--line2)}.dark .fact span{color:var(--mango)}.dark .fact b{color:var(--cream2)}.dark .fact small{color:rgba(255,247,234,.62)}
 
   .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-  .idea{position:relative;min-height:330px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--cream2)}
+  .idea{position:relative;min-height:330px;border-radius:12px;overflow:hidden;border:2px solid var(--neon);background:var(--cream2);box-shadow:5px 5px 0 rgba(255,79,154,.35)}
   .idea img{width:100%;height:150px;object-fit:cover;display:block}
   .idea__body{padding:14px 16px 16px}
   .idea__num{font-size:8px;font-weight:800;letter-spacing:.14em;color:var(--papaya-text)}
@@ -141,7 +141,7 @@
   .night-feature__media img{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block}
   .night-feature__media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,42,32,.55),transparent 45%)}
 
-  .mini-cta{display:inline-flex;align-items:center;gap:15px;margin-top:18px;background:var(--mango);color:var(--jungle);border-radius:999px;padding:11px 17px;font-size:10px;font-weight:800;letter-spacing:.02em}
+  .mini-cta{display:inline-flex;align-items:center;gap:15px;margin-top:18px;background:var(--mango);color:var(--jungle);border-radius:999px;padding:11px 17px;font-size:10px;font-weight:800;letter-spacing:.02em;box-shadow:4px 4px 0 var(--pink-ink)}
   .mini-cta span{font-size:8px;letter-spacing:.08em;border-left:1px solid rgba(11,59,46,.25);padding-left:13px}
 
   @page{size:1280px 720px;margin:0}
@@ -195,9 +195,9 @@
     <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word" style="color:#fff7ea">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Ideja · 02</span></div>
     <div style="margin-top:28px"><div class="kicker">Ideja</div><h2>En naslov.<br><em>Trije razlogi.</em></h2><p class="lead" style="margin-top:10px">Stran mora pokazati, da Papagayo ni samo kavarna ali samo bar. Je kraj, ki se čez dan spreminja.</p></div>
     <div class="three" style="margin-top:22px">
-      <article class="idea"><img src="../assets/img/papagayo-interior.jpg" alt="Notranjost Papagayo"><div class="idea__body"><div class="idea__num">01 · JUTRO</div><h3>Kava &amp; zajtrk</h3><p>Dnevi se začnejo pri nas. Kava, zajtrk in čas zase.</p><div class="sticker" style="background:#f4b33d">od 7.00</div></div></article>
-      <article class="idea"><img src="../assets/img/papagayo-neon.jpg" alt="Neon Papagayo"><div class="idea__body"><div class="idea__num">02 · VEČER</div><h3>Koktajli &amp; noč</h3><p>Ko se dan prevesi v noč, prostor pokaže drugo plat.</p><div class="sticker" style="background:#c8d96b">do poznih ur</div></div></article>
-      <article class="idea"><img src="../assets/img/papagayo-choco.jpg" alt="Choco v Papagayu"><div class="idea__body"><div class="idea__num">03 · SLADKO</div><h3>Choco &amp; sladice</h3><p>Domače sladice in čokolada. Vedno pravi trenutek.</p><div class="sticker" style="background:#eb5a3c;color:#fff7ea">choco</div></div></article>
+      <article class="idea"><img src="../assets/img/papagayo-interior.jpg" alt="Notranjost Papagayo"><div class="idea__body"><div class="idea__num">01 · JUTRO</div><h3>Kava &amp; zajtrk</h3><p>Dnevi se začnejo pri nas. Kava, zajtrk in čas zase.</p><div class="sticker" style="background:#00e5f0">od 7.00</div></div></article>
+      <article class="idea"><img src="../assets/img/papagayo-neon.jpg" alt="Neon Papagayo"><div class="idea__body"><div class="idea__num">02 · VEČER</div><h3>Koktajli &amp; noč</h3><p>Ko se dan prevesi v noč, prostor pokaže drugo plat.</p><div class="sticker" style="background:#d7f45a">do poznih ur</div></div></article>
+      <article class="idea"><img src="../assets/img/papagayo-choco.jpg" alt="Choco v Papagayu"><div class="idea__body"><div class="idea__num">03 · SLADKO</div><h3>Choco &amp; sladice</h3><p>Domače sladice in čokolada. Vedno pravi trenutek.</p><div class="sticker" style="background:#b01e5e;color:#fff7ea">choco</div></div></article>
     </div>
     <div class="bottomline"><p>Jutro, večer in sladko — ena zgodba, tri poti.</p><span>Ideja</span></div>
   </div>
@@ -212,24 +212,24 @@
       <div>
         <div class="kicker">Vizualna smer</div>
         <h2>Tropsko,<br>a ne <em>otročje.</em></h2>
-        <p class="lead" style="margin-top:12px">Papirnata toplina, globoka zelena in mango. Barvna paleta, ki deluje podnevi in ponoči. Bricolage Grotesque za naslove, Instrument Serif za poudarke.</p>
+        <p class="lead" style="margin-top:12px">Papirnata toplina, globoka zelena in električna modra, izvzeta iz neona. Barvna paleta, ki deluje podnevi in ponoči. Bricolage Grotesque za naslove, Instrument Serif za poudarke.</p>
         <div class="typebox"><div class="big">Aa</div><div><div class="serif">Čokolada vedno.</div><p><b>Bricolage Grotesque</b>Naslovi z značajem. Instrument Serif doda mehkobo.<br><b style="margin-top:8px">DM Sans</b>Berljivo besedilo in obrazci.</p></div></div>
       </div>
       <div>
         <div class="palette">
           <div><div class="swatch" style="background:#f8ead6;border-color:#d8c8b3"></div><div class="sw__meta"><b>Papir</b><span>#F8EAD6</span></div></div>
           <div><div class="swatch" style="background:#0b3b2e"></div><div class="sw__meta"><b>Jungle</b><span>#0B3B2E</span></div></div>
-          <div><div class="swatch" style="background:#f4b33d"></div><div class="sw__meta"><b>Mango</b><span>#F4B33D</span></div></div>
-          <div><div class="swatch" style="background:#a8321d"></div><div class="sw__meta"><b>Papaja</b><span>#A8321D</span></div></div>
+          <div><div class="swatch" style="background:#00e5f0"></div><div class="sw__meta"><b>Neon</b><span>#00E5F0</span></div></div>
+          <div><div class="swatch" style="background:#ff4f9a"></div><div class="sw__meta"><b>Pink</b><span>#FF4F9A</span></div></div>
         </div>
         <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
           <div class="sticker" style="transform:rotate(-3deg);background:#c8d96b">obliki loka</div>
           <div class="sticker" style="transform:rotate(2deg);background:#f4b33d;margin-left:8px">okrogli gumbi</div>
-          <p style="font-size:9px;line-height:1.55;color:var(--muted);margin-top:10px">Loki, nalepke in topli toni ločijo Papagayo od generične kavarne. Rdeča je odmerjena; mango vodi dejanje.</p>
+          <p style="font-size:9px;line-height:1.55;color:var(--muted);margin-top:10px">Loki, nalepke in neon ločijo Papagayo od generične kavarne. Neon vodi dejanje; pink in lime sta začimbi.</p>
         </div>
       </div>
     </div>
-    <div class="bottomline"><p>Toplo, igrivo in dovolj resno za nočni bar.</p><span>Vizualna smer</span></div>
+    <div class="bottomline"><p>Električno, igrivo in dovolj resno za nočni bar.</p><span>Vizualna smer</span></div>
   </div>
   <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>04</b> / 13</span></div>
 </section>
