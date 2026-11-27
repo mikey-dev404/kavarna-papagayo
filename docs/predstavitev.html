@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<title>Papagayo — predlog spletne strani</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+  :root{
+    --cream:#f8ead6;--cream2:#fff7ea;--jungle:#0b3b2e;--deep:#072a20;
+    --mango:#f4b33d;--papaya:#a8321d;--papaya-text:#c9472e;--lime:#c8d96b;
+    --cocoa:#2a1712;--muted:#7d6b5d;--line:rgba(11,59,46,.18);--line2:rgba(255,247,234,.2);
+    --disp:'Bricolage Grotesque',sans-serif;--body:'DM Sans',sans-serif;--serif:'Instrument Serif',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#d9cbb9}
+  body{font-family:var(--body);color:var(--cocoa);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px}
+  .slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--cream);break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .dark{background:var(--jungle);color:var(--cream2)}
+  .pad{position:relative;z-index:2;padding:44px 58px 58px;height:100%;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex:none}
+  .mark{display:flex;align-items:center;gap:8px;flex:none}
+  .mark img{width:33px;height:33px}
+  .word{font-family:var(--disp);font-size:22px;font-weight:800;letter-spacing:-.07em;line-height:.9;color:var(--jungle)}
+  .dark .word{color:var(--cream2)}
+  .sub{font-size:6.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--papaya-text);margin-top:4px}
+  .dark .sub{color:var(--mango)}
+  .tag{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .dark .tag{color:rgba(255,247,234,.55)}
+  .kicker{display:flex;align-items:center;gap:9px;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--papaya-text)}
+  .kicker:before{content:"";width:25px;height:1px;background:var(--papaya-text)}
+  .dark .kicker{color:var(--mango)}.dark .kicker:before{background:var(--mango)}
+  h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.06em;line-height:.93;color:var(--jungle)}
+  h1{font-size:73px}h2{font-size:47px;margin-top:10px}h3{font-size:23px;line-height:1.02}
+  em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--papaya-text);letter-spacing:-.01em}
+  .dark h2,.dark h3{color:var(--cream2)}.dark em{color:var(--mango)}
+  .lead{font-size:13px;line-height:1.7;color:var(--muted);max-width:620px}
+  .dark .lead{color:rgba(255,247,234,.7)}
+  .foot{position:absolute;left:58px;right:58px;bottom:20px;z-index:3;display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:9px;font-size:8.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .dark .foot{border-top-color:var(--line2);color:rgba(255,247,234,.45)}
+  .foot b{color:var(--papaya-text)}.dark .foot b{color:var(--mango)}
+  .browser{border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 26px 45px -30px rgba(42,23,18,.45)}
+  .browser__bar{height:25px;display:flex;align-items:center;gap:5px;padding:0 9px;background:#efe5d5;border-bottom:1px solid var(--line)}
+  .browser__bar i{width:6px;height:6px;border-radius:50%;background:#c5b6a2;display:block}
+  .browser__url{margin-left:7px;font-size:7px;color:#89786a}
+  .browser img{display:block;width:100%;height:auto}
+  .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 40px -28px rgba(42,23,18,.4)}
+  .shot img{display:block;width:100%;height:auto}
+  .dark .shot{border-color:var(--line2);box-shadow:0 28px 45px -28px rgba(0,0,0,.6)}
+  .sticker{display:inline-flex;align-items:center;background:var(--mango);color:var(--jungle);border-radius:30px;padding:8px 13px;font-size:8px;font-weight:800;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-4deg);box-shadow:0 8px 18px -14px rgba(42,23,18,.4)}
+  .swatch{height:64px;border-radius:6px;border:1px solid rgba(42,23,18,.08)}
+  .sw{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .sw__meta{display:flex;justify-content:space-between;gap:6px;font-size:8px;font-weight:700;padding-top:5px;color:var(--muted)}
+  .sw__meta span{font-weight:500;letter-spacing:.02em}
+  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .two--media{grid-template-columns:1.12fr .88fr}
+  .two--copy{grid-template-columns:.82fr 1.18fr}
+  .callouts{border-top:1px solid var(--line)}
+  .callout{border-bottom:1px solid var(--line);padding:9px 0}
+  .callout h3{font-size:15px;letter-spacing:-.03em;line-height:1.1}
+  .callout p{font-size:10px;line-height:1.55;color:var(--muted);margin-top:2px}
+  .dark .callout{border-color:var(--line2)}.dark .callout p{color:rgba(255,247,234,.65)}
+  .bottomline{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .dark .bottomline{border-top-color:var(--line2)}
+  .bottomline p{font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--jungle);max-width:780px}
+  .dark .bottomline p{color:var(--cream2)}
+  .bottomline span{font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .dark .bottomline span{color:rgba(255,247,234,.45)}
+  .cover{display:grid;grid-template-columns:1.08fr .92fr;background:var(--jungle);color:var(--cream2)}
+  .cover__copy{padding:48px 36px 48px 58px;display:flex;flex-direction:column;position:relative;z-index:2}
+  .cover__copy:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,247,234,.14) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,#000,transparent 85%);opacity:.5;pointer-events:none}
+  .cover__copy>*{position:relative;z-index:1}
+  .cover .kicker{margin-top:auto;color:var(--mango)}
+  .cover .kicker:before{background:var(--mango)}
+  .cover h1{color:var(--cream2);font-size:75px;margin-top:12px}
+  .cover h1 em{color:var(--mango);font-size:.92em}
+  .cover__lead{font-size:14px;line-height:1.65;color:rgba(255,247,234,.72);max-width:490px;margin-top:16px}
+  .cover__meta{margin-top:20px;border-top:1px solid var(--line2);padding-top:12px;display:flex;justify-content:space-between;gap:20px;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,247,234,.55)}
+  .cover__meta b{color:var(--mango)}
+  .cover__media{position:relative;overflow:hidden;background:var(--deep)}
+  .cover__media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08)}
+  .cover__media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,42,32,.35),transparent 55%),linear-gradient(0deg,rgba(7,42,32,.45),transparent 45%)}
+  .cover__badge{position:absolute;left:24px;bottom:26px;z-index:2;background:var(--mango);color:var(--jungle);padding:10px 15px;border-radius:30px;font-size:8px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transform:rotate(-4deg)}
+
+  .facts{display:flex;flex-direction:column;gap:0;margin-top:16px;border-top:1px solid var(--line)}
+  .fact{display:grid;grid-template-columns:75px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .fact span{font-size:8px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--papaya-text);padding-top:3px}
+  .fact b{font-family:var(--disp);font-size:17px;line-height:1.15;letter-spacing:-.03em;color:var(--jungle);display:block}
+  .fact small{display:block;font-size:10px;line-height:1.45;color:var(--muted);margin-top:2px}
+  .dark .fact{border-color:var(--line2)}.dark .fact span{color:var(--mango)}.dark .fact b{color:var(--cream2)}.dark .fact small{color:rgba(255,247,234,.62)}
+
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .idea{position:relative;min-height:330px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--cream2)}
+  .idea img{width:100%;height:150px;object-fit:cover;display:block}
+  .idea__body{padding:14px 16px 16px}
+  .idea__num{font-size:8px;font-weight:800;letter-spacing:.14em;color:var(--papaya-text)}
+  .idea h3{font-size:20px;margin-top:5px}
+  .idea p{font-size:10px;line-height:1.55;color:var(--muted);margin-top:4px}
+  .idea .sticker{margin-top:10px;transform:none;font-size:7px;padding:6px 10px}
+
+  .palette{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .typebox{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:flex;gap:20px;align-items:flex-start}
+  .typebox .big{font-family:var(--disp);font-size:47px;font-weight:800;letter-spacing:-.07em;line-height:.8;color:var(--jungle)}
+  .typebox .serif{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--papaya-text);line-height:1}
+  .typebox p{font-size:9px;line-height:1.5;color:var(--muted);max-width:190px}
+  .typebox b{display:block;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--jungle);margin-bottom:2px}
+
+  .phone-wrap{display:flex;justify-content:center;align-items:center}
+  .phone{width:240px;padding:7px;border-radius:27px;background:#051f18;border:1px solid rgba(255,247,234,.18);box-shadow:0 28px 45px -25px rgba(0,0,0,.6)}
+  .phone img{width:100%;display:block;border-radius:20px}
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+  .metric{border:1px solid var(--line2);border-radius:8px;padding:13px 14px;background:rgba(255,247,234,.04)}
+  .metric b{display:block;font-family:var(--disp);font-size:31px;line-height:1;color:var(--mango);font-weight:800}
+  .metric span{display:block;font-size:7.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,247,234,.55);margin-top:6px}
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:10px}
+  .check{padding:8px 0;border-top:1px solid var(--line2);font-size:10px;line-height:1.5;color:rgba(255,247,234,.7)}
+  .check b{color:var(--cream2)}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:24px}
+  .step{border-top:1px solid var(--line);padding-top:10px}
+  .step b{display:block;font-family:var(--disp);font-size:22px;color:var(--papaya-text)}
+  .step h3{font-size:15px;margin-top:9px}
+  .step p{font-size:9.5px;line-height:1.5;color:var(--muted);margin-top:4px}
+
+  .closing{display:grid;grid-template-columns:1fr 1fr;background:var(--jungle);color:var(--cream2)}
+  .closing__copy{padding:48px 52px 44px 58px;display:flex;flex-direction:column;position:relative;z-index:2}
+  .closing h2{font-size:84px;color:var(--cream2);margin-top:auto}
+  .closing h2 em{color:var(--mango)}
+  .closing p{font-size:12px;line-height:1.7;color:rgba(255,247,234,.7);max-width:400px;margin-top:14px}
+  .closing__contact{display:flex;flex-wrap:wrap;gap:24px;border-top:1px solid var(--line2);padding-top:12px;margin-top:20px}
+  .closing__contact div b{display:block;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,247,234,.45);margin-bottom:2px}
+  .closing__contact div span{font-size:10px;font-weight:700;color:var(--cream2)}
+  .closing__media{position:relative;overflow:hidden}
+  .closing__media img{width:100%;height:100%;object-fit:cover;display:block}
+  .closing__media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,42,32,.6),transparent 55%)}
+
+  .night-feature{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center;margin-top:18px}
+  .night-feature__media{position:relative;height:440px;border-radius:10px;overflow:hidden;border:1px solid var(--line2)}
+  .night-feature__media img{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block}
+  .night-feature__media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,42,32,.55),transparent 45%)}
+
+  .mini-cta{display:inline-flex;align-items:center;gap:15px;margin-top:18px;background:var(--mango);color:var(--jungle);border-radius:999px;padding:11px 17px;font-size:10px;font-weight:800;letter-spacing:.02em}
+  .mini-cta span{font-size:8px;letter-spacing:.08em;border-left:1px solid rgba(11,59,46,.25);padding-left:13px}
+
+  @page{size:1280px 720px;margin:0}
+  @media print{html,body{background:#fff}.deck{display:block;padding:0;gap:0}.slide{margin:0}}
+  @media screen{.slide{box-shadow:0 12px 30px -20px rgba(42,23,18,.35)}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 01 -->
+<section class="slide cover">
+  <div class="cover__copy">
+    <div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word" style="color:#fff7ea">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div>
+    <div class="kicker">Brezplačen prvi predlog · 2026</div>
+    <h1>Kava čez dan.<br>Koktajli zvečer.<br><em>Čokolada vedno.</em></h1>
+    <p class="cover__lead">Predlog spletne strani za Papagayo Cocktail Bar &amp; Choco — kavarno, cocktail bar in slaščičarno na Gosposki 6 v Mariboru.</p>
+    <div class="cover__meta"><span>Gosposka 6 · Maribor</span><span><b>040 778 800</b></span></div>
+  </div>
+  <div class="cover__media">
+    <img src="../assets/img/papagayo-neon.jpg" alt="Neonski napis Papagayo">
+    <div class="cover__badge">Predlog · 2026</div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="slide">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Izhodišče · 01</span></div>
+    <div class="two" style="margin-top:26px">
+      <div>
+        <div class="kicker">Kaj smo našli</div>
+        <h2>Lokal, ki ima<br>vse razloge za <em>dobro stran.</em></h2>
+        <p class="lead" style="margin-top:12px">Kavarna, cocktail bar, restavracija in slaščičarna. Dnevni ritual in nočni utrip — vse na enem naslovu. Spletne strani še ni.</p>
+        <div class="facts">
+          <div class="fact"><span>Naslov</span><div><b>Gosposka ulica 6</b><small>2000 Maribor, v središču mesta</small></div></div>
+          <div class="fact"><span>Ponudba</span><div><b>Kava · koktajli · hrana · choco</b><small>Kava in zajtrk, mehiške jedi, piedine, burgerji, testenine, solate, sladice</small></div></div>
+          <div class="fact"><span>Stik</span><div><b>040 778 800</b><small>Facebook: PapagayoMaribor · Instagram: @papagayoandchoco</small></div></div>
+        </div>
+      </div>
+      <div class="shot"><img src="hero.jpg" alt="Predogled domače strani Papagayo"></div>
+    </div>
+    <div class="bottomline"><p>Prvi predlog je brezplačen. Končna izvedba se dogovori po pregledu.</p><span>Izhodišče</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>02</b> / 13</span></div>
+</section>
+
+<!-- 03 -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word" style="color:#fff7ea">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Ideja · 02</span></div>
+    <div style="margin-top:28px"><div class="kicker">Ideja</div><h2>En naslov.<br><em>Trije razlogi.</em></h2><p class="lead" style="margin-top:10px">Stran mora pokazati, da Papagayo ni samo kavarna ali samo bar. Je kraj, ki se čez dan spreminja.</p></div>
+    <div class="three" style="margin-top:22px">
+      <article class="idea"><img src="../assets/img/coffee.jpg" alt="Kava"><div class="idea__body"><div class="idea__num">01 · JUTRO</div><h3>Kava &amp; zajtrk</h3><p>Dnevi se začnejo pri nas. Kava, zajtrk in čas zase.</p><div class="sticker" style="background:#f4b33d">od 7.00</div></div></article>
+      <article class="idea"><img src="../assets/img/cocktail.jpg" alt="Koktajl"><div class="idea__body"><div class="idea__num">02 · VEČER</div><h3>Koktajli &amp; noč</h3><p>Ko se dan prevesi v noč, prostor pokaže drugo plat.</p><div class="sticker" style="background:#c8d96b">do poznih ur</div></div></article>
+      <article class="idea"><img src="../assets/img/dessert.jpg" alt="Sladica"><div class="idea__body"><div class="idea__num">03 · SLADKO</div><h3>Choco &amp; sladice</h3><p>Domače sladice in čokolada. Vedno pravi trenutek.</p><div class="sticker" style="background:#eb5a3c;color:#fff7ea">choco</div></div></article>
+    </div>
+    <div class="bottomline"><p>Jutro, večer in sladko — ena zgodba, tri poti.</p><span>Ideja</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>03</b> / 13</span></div>
+</section>
+
+<!-- 04 -->
+<section class="slide">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Vizualna smer · 03</span></div>
+    <div class="two" style="margin-top:26px">
+      <div>
+        <div class="kicker">Vizualna smer</div>
+        <h2>Tropsko,<br>a ne <em>otročje.</em></h2>
+        <p class="lead" style="margin-top:12px">Papirnata toplina, globoka zelena in mango. Barvna paleta, ki deluje podnevi in ponoči. Bricolage Grotesque za naslove, Instrument Serif za poudarke.</p>
+        <div class="typebox"><div class="big">Aa</div><div><div class="serif">Čokolada vedno.</div><p><b>Bricolage Grotesque</b>Naslovi z značajem. Instrument Serif doda mehkobo.<br><b style="margin-top:8px">DM Sans</b>Berljivo besedilo in obrazci.</p></div></div>
+      </div>
+      <div>
+        <div class="palette">
+          <div><div class="swatch" style="background:#f8ead6;border-color:#d8c8b3"></div><div class="sw__meta"><b>Papir</b><span>#F8EAD6</span></div></div>
+          <div><div class="swatch" style="background:#0b3b2e"></div><div class="sw__meta"><b>Jungle</b><span>#0B3B2E</span></div></div>
+          <div><div class="swatch" style="background:#f4b33d"></div><div class="sw__meta"><b>Mango</b><span>#F4B33D</span></div></div>
+          <div><div class="swatch" style="background:#a8321d"></div><div class="sw__meta"><b>Papaja</b><span>#A8321D</span></div></div>
+        </div>
+        <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
+          <div class="sticker" style="transform:rotate(-3deg);background:#c8d96b">obliki loka</div>
+          <div class="sticker" style="transform:rotate(2deg);background:#f4b33d;margin-left:8px">okrogli gumbi</div>
+          <p style="font-size:9px;line-height:1.55;color:var(--muted);margin-top:10px">Loki, nalepke in topli toni ločijo Papagayo od generične kavarne. Rdeča je odmerjena; mango vodi dejanje.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bottomline"><p>Toplo, igrivo in dovolj resno za nočni bar.</p><span>Vizualna smer</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>04</b> / 13</span></div>
+</section>
+
+<!-- 05 -->
+<section class="slide">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Domača stran · 04</span></div>
+    <div class="two two--media" style="margin-top:16px">
+      <div>
+        <div class="kicker">Domača stran</div>
+        <h2 style="font-size:42px">Prvi zaslon pove vse.</h2>
+        <p class="lead" style="margin-top:10px">Kdo smo, kaj ponujamo in kaj storiti naprej — brez iskanja po meniju.</p>
+        <div class="callouts" style="margin-top:14px">
+          <div class="callout"><h3>Jasna zgodba</h3><p>“Kava čez dan. Koktajli zvečer. Čokolada vedno.”</p></div>
+          <div class="callout"><h3>Dve poti</h3><p>Rezervacija po telefonu ali ogled menija.</p></div>
+          <div class="callout"><h3>Lokalni kontekst</h3><p>Gosposka 6, Maribor in status odprtja.</p></div>
+        </div>
+      </div>
+      <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">papagayo.si</span></div><img src="hero.jpg" alt="Domača stran"></div>
+    </div>
+    <div class="bottomline"><p>Prvi zaslon je najpomembnejši prodajni prostor.</p><span>Domača stran</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>05</b> / 13</span></div>
+</section>
+
+<!-- 06 -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word" style="color:#fff7ea">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Meni · 05</span></div>
+    <div class="two" style="margin-top:18px">
+      <div>
+        <div class="kicker">Meni</div>
+        <h2 style="font-size:42px">Kaj boš?</h2>
+        <p class="lead" style="margin-top:10px;font-size:12px">Štiri jasne kategorije. Brez dolgega seznama in brez izmišljenih cen — aktualna ponudba je v lokalu.</p>
+        <div class="facts" style="margin-top:12px">
+          <div class="fact"><span>01</span><div><b>Kava &amp; zajtrk</b><small>Espresso, cappuccino, topla čokolada, pecivo</small></div></div>
+          <div class="fact"><span>02</span><div><b>Koktajli &amp; pijače</b><small>Klasični koktajli, gin &amp; tonic, vino, pivo</small></div></div>
+          <div class="fact"><span>03</span><div><b>Za jesti</b><small>Mehiške jedi, piedine, burgerji, testenine, solate</small></div></div>
+          <div class="fact"><span>04</span><div><b>Choco &amp; sladice</b><small>Domače sladice, čokoladni deserti, sezonske torte</small></div></div>
+        </div>
+      </div>
+      <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">papagayo.si/#meni</span></div><img src="menu.jpg" alt="Meni"></div>
+    </div>
+    <div class="bottomline"><p>Meni se spreminja — stran se ne trudi biti cenik.</p><span>Meni</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>06</b> / 13</span></div>
+</section>
+
+<!-- 07 -->
+<section class="slide dark" style="background:var(--deep)">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word" style="color:#fff7ea">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Noč · 06</span></div>
+    <div class="night-feature">
+      <div class="night-feature__media"><img src="../assets/img/papagayo-neon.jpg" alt="Neon Papagayo"><span class="sticker" style="position:absolute;left:12px;bottom:12px;transform:rotate(-4deg)">Gosposka 6</span></div>
+      <div>
+        <div class="kicker">Ko se dan prevesi v noč</div>
+        <h2 style="font-size:40px">Dnevi so za kavo.<br><em>Noči za Papagayo.</em></h2>
+        <p class="lead" style="margin-top:12px;font-size:12px">Koktajli, glasba in družba. Stran pokaže obe plati lokala — brez tega, da bi ena izbrisala drugo.</p>
+        <div class="callouts" style="margin-top:14px">
+          <div class="callout"><h3>Koktajli in dolgi pogovori</h3><p>Dnevna kavarna, ki zvečer spremeni tempo.</p></div>
+          <div class="callout"><h3>Rojstni dnevi in ekipe</h3><p>Rezervacija za mizo, ki jo imate radi.</p></div>
+          <div class="callout"><h3>Vikend zabave</h3><p>Prostor za dogodek, ki se ne konča ob desetih.</p></div>
+        </div>
+        <a class="mini-cta" href="tel:+38640778800">Rezerviraj večer <span>040 778 800 →</span></a>
+      </div>
+    </div>
+    <div class="bottomline"><p>Dve plati. En naslov. Ista ekipa.</p><span>Noč</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>07</b> / 13</span></div>
+</section>
+
+<!-- 08 -->
+<section class="slide">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Galerija in zabave · 07</span></div>
+    <div style="margin-top:20px"><div class="kicker">Galerija in zabave</div><h2 style="font-size:43px">Fotografije, ki naredijo lakoto.</h2></div>
+    <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px">
+      <div class="shot"><img src="gallery.jpg" alt="Galerija"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="shot"><img src="events.jpg" alt="Zabave in rezervacije"></div>
+        <div style="background:var(--jungle);color:var(--cream2);border-radius:10px;padding:14px 16px">
+          <p style="font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.05">Rojstni dan?<br>Ekipa? Papagayo.</p>
+          <p style="font-size:9px;line-height:1.5;color:rgba(255,247,234,.65);margin-top:6px">Rojstni dnevi, zaključene družbe, vikend zabave. Rezervacije po telefonu.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bottomline"><p>Prava fotografija naredi več kot še en odstavnik.</p><span>Galerija</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>08</b> / 13</span></div>
+</section>
+
+<!-- 09 -->
+<section class="slide">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Obisk · 08</span></div>
+    <div class="two" style="margin-top:20px">
+      <div>
+        <div class="kicker">Obisk</div>
+        <h2 style="font-size:42px">Se vidimo<br>na Gosposki <em>6.</em></h2>
+        <p class="lead" style="margin-top:12px;font-size:12px">V središču Maribora. Za kavo, kosilo, sladico ali večer, ki se zavleče.</p>
+        <div class="facts" style="margin-top:14px">
+          <div class="fact"><span>Naslov</span><div><b>Gosposka ulica 6, 2000 Maribor</b></div></div>
+          <div class="fact"><span>Telefon</span><div><b>040 778 800</b></div></div>
+          <div class="fact"><span>Delovni čas</span><div><b>Pon–čet 7–23 · Pet 7–03 · Sob 9–01</b><small>Nedelja zaprto · po javnih virih, potrditi pred objavo</small></div></div>
+        </div>
+      </div>
+      <div class="shot"><img src="visit.jpg" alt="Obisk in delovni čas"></div>
+    </div>
+    <div class="bottomline"><p>Rezervacija ostane človeška: en klic, ne deset korakov.</p><span>Obisk</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>09</b> / 13</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word" style="color:#fff7ea">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Mobilna izkušnja · 09</span></div>
+    <div class="two" style="margin-top:14px">
+      <div class="phone-wrap"><div class="phone"><img src="mobile.jpg" alt="Mobilna stran Papagayo"></div></div>
+      <div>
+        <div class="kicker">Mobilna izkušnja</div>
+        <h2 style="font-size:43px">Najprej telefon.</h2>
+        <p class="lead" style="margin-top:10px;font-size:12px">Gostje pridejo prek telefona. Zato je mobilna različica načrtovana prva, ne kot skrajšana različica.</p>
+        <div class="callouts" style="margin-top:12px">
+          <div class="callout"><h3>Rezervacija takoj</h3><p>Telefon je viden brez dolgega drsenja.</p></div>
+          <div class="callout"><h3>Berljivo brez zooma</h3><p>Velika tipografija in jasna hierarhija.</p></div>
+          <div class="callout"><h3>Enostavna navigacija</h3><p>Meni, noč, galerija in obisk v enem gibu.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="bottomline"><p>Enaka zgodba, enaka energija — na manjšem zaslonu.</p><span>Mobilna izkušnja</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>10</b> / 13</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide dark" style="background:var(--deep)">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word" style="color:#fff7ea">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Kaj je pripravljeno · 10</span></div>
+    <div style="margin-top:26px"><div class="kicker">Kaj je pripravljeno</div><h2 style="font-size:43px">Predlog, ne še objava.</h2></div>
+    <div class="metrics">
+      <div class="metric"><b>1</b><span>stran</span></div>
+      <div class="metric"><b>0</b><span>kršitev dostopnosti</span></div>
+      <div class="metric"><b>390</b><span>px mobilno</span></div>
+      <div class="metric"><b>0</b><span>sledenja</span></div>
+    </div>
+    <div class="checklist">
+      <div class="check"><b>Delovni čas</b> — javni viri se ne ujemajo; uporabljen je podatek Malcajta.</div>
+      <div class="check"><b>Instagram</b> — ročaj @papagayoandchoco je treba potrditi.</div>
+      <div class="check"><b>Fotografije</b> — hrana in pijača so nadomestne; neonska je iz javnega vira.</div>
+      <div class="check"><b>Meni</b> — prikazane so kategorije, ne izmišljene cene.</div>
+      <div class="check"><b>Pravni podatki</b> — v predlogu ni matične ali davčne številke.</div>
+      <div class="check"><b>Indeksiranje</b> — predogled je noindex; pred objavo se odstrani.</div>
+    </div>
+    <div style="margin-top:auto;padding-top:18px;border-top:1px solid var(--line2);display:flex;align-items:flex-end;justify-content:space-between;gap:20px">
+      <p style="font-family:var(--serif);font-style:italic;font-size:29px;line-height:1.1;color:var(--mango);max-width:760px">“Predlog je pripravljen. Manjka le še vaša potrditev.”</p>
+      <span style="font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,247,234,.45);white-space:nowrap">Naslednji korak</span>
+    </div>
+    <div class="bottomline"><p>Pripravljeno za pogovor. Ne še za objavo.</p><span>Status</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>11</b> / 13</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="pad">
+    <div class="top"><div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div><span class="tag">Naslednji koraki · 11</span></div>
+    <div style="margin-top:34px"><div class="kicker">Naslednji koraki</div><h2 style="font-size:44px">Do objave v štirih korakih.</h2><p class="lead" style="margin-top:10px">Predlog je dovolj daleč, da se o njem pogovarjamo konkretno. Ostane še nekaj potrditev.</p></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Potrditev podatkov</h3><p>Delovni čas, Instagram, telefon in naslov.</p></div>
+      <div class="step"><b>02</b><h3>Vsebina in fotografije</h3><p>Meni, cene, fotografije lokala in ekipa.</p></div>
+      <div class="step"><b>03</b><h3>Domena in gostovanje</h3><p>Predlog: papagayo.si, hitro statično gostovanje.</p></div>
+      <div class="step"><b>04</b><h3>Objava</h3><p>Zadnji pregled, indeksiranje, predaja.</p></div>
+    </div>
+    <div class="bottomline"><p>Brezplačen prvi predlog. Naslednji korak je vaša potrditev.</p><span>Naslednji koraki</span></div>
+  </div>
+  <div class="foot"><span>Papagayo · predlog spletne strani</span><span><b>12</b> / 13</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide closing">
+  <div class="closing__copy">
+    <div class="mark"><img src="../assets/img/mark.svg" alt=""><div><div class="word" style="color:#fff7ea">papagayo</div><div class="sub">cocktail bar &amp; choco</div></div></div>
+    <h2>Hvala.</h2>
+    <p>Predlog je pripravljen za ogled. Naslednji korak je pogovor o vsebini, fotografijah in datumu objave.</p>
+    <div class="closing__contact">
+      <div><b>Telefon</b><span>040 778 800</span></div>
+      <div><b>Naslov</b><span>Gosposka 6, Maribor</span></div>
+      <div><b>Predogled</b><span>na povezavi</span></div>
+    </div>
+  </div>
+  <div class="closing__media"><img src="../assets/img/papagayo-neon.jpg" alt="Papagayo"></div>
+</section>
+
+</div>
+</body>
+</html>

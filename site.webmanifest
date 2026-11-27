@@ -1,0 +1,12 @@
+{
+  "name": "Papagayo Cocktail Bar & Choco",
+  "short_name": "Papagayo",
+  "description": "Kavarna, cocktail bar in choco na Gosposki 6 v Mariboru.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8ead6",
+  "theme_color": "#0b3b2e",
+  "icons": [
+    {"src": "assets/img/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

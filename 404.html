@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strani ni · Papagayo</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.error-page{min-height:100svh;display:flex;align-items:center;background:var(--cream);padding:48px 0}
+.error-page__inner{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.error-page__code{font-family:var(--display);font-size:clamp(5rem,14vw,11rem);font-weight:800;line-height:.8;letter-spacing:-.09em;color:var(--papaya-text)}
+.error-page h1{font-family:var(--display);font-size:clamp(2.8rem,6vw,5rem);font-weight:800;letter-spacing:-.065em;line-height:.95;color:var(--jungle);margin-top:10px}
+.error-page h1 em{font-family:var(--serif);font-style:italic;color:var(--papaya-text)}
+.error-page p{max-width:480px;color:var(--muted);margin-top:16px}
+.error-page__media{position:relative}
+.error-page__media img{width:100%;border-radius:999px 999px 18px 18px;border:7px solid var(--cream-2);box-shadow:0 30px 50px -32px rgba(42,23,18,.5)}
+.error-page .btn{margin-top:24px}
+@media(max-width:860px){.error-page__inner{grid-template-columns:1fr}.error-page__media{max-width:420px;order:-1}}
+</style>
+</head>
+<body>
+<main class="error-page">
+  <div class="container error-page__inner">
+    <div>
+      <div class="error-page__code">404</div>
+      <h1>Te strani ni.<br><em>Pa še kava je.</em></h1>
+      <p>Mogoče se je povezava preselila. Vrnite se na začetek ali pokličite — z veseljem pomagamo.</p>
+      <a class="btn btn--mango" href="index.html">Nazaj domov <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="error-page__media"><img src="assets/img/coffee.jpg" alt="Kava v Papagayu"></div>
+  </div>
+</main>
+</body>
+</html>
