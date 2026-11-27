@@ -1,22 +1,22 @@
 # Fotografije in pisave
 
-## Nadomestne fotografije (Unsplash)
+## Fotografije lokala
 
-Te fotografije so v predlogu uporabljene kot delovno gradivo. Pred objavo jih zamenjamo s fotografijami lokala.
+V predlogu so **samo fotografije lokala** iz javnih virov. Pred objavo je treba potrditi avtorstvo in pravice ter jih po možnosti zamenjati z originali naročnika.
 
 | Datoteka | Vir |
 | --- | --- |
-| `assets/img/coffee.jpg` | <https://unsplash.com/photos/1509042239860-f550ce710b93> |
-| `assets/img/cocktail.jpg` | <https://unsplash.com/photos/1514362545857-3bc16c4c7d1b> |
-| `assets/img/dessert.jpg` | <https://unsplash.com/photos/1551024506-0bccd828d307> |
-| `assets/img/brunch.jpg` | <https://unsplash.com/photos/1504754524776-8f4f37790ca0> |
-| `assets/img/bar.jpg` | <https://unsplash.com/photos/1470337458703-46ad1756a187> |
+| `assets/img/papagayo-interior.jpg` | Google Maps — fotografija lokala Papagayo, posneta avg. 2019 |
+| `assets/img/papagayo-choco.jpg` | Izrez fotografije lokala (Google Maps) |
+| `assets/img/papagayo-table.jpg` | Izrez fotografije lokala (Google Maps) |
+| `assets/img/papagayo-lights.jpg` | Izrez fotografije lokala (Google Maps) |
+| `assets/img/papagayo-neon.jpg` | MyNight / Facebook profil PapagayoMaribor |
 
-Licenca: [Unsplash License](https://unsplash.com/license).
+- Google Maps: <https://www.google.com/maps/search/?api=1&query=Papagayo+Cocktail+Bar+%26+Choco,+Gosposka+ulica+6,+2000+Maribor>
+- MyNight: <https://mynight.media.si/venue/papagayo-bar/>
+- Facebook: <https://www.facebook.com/PapagayoMaribor/>
 
-## Fotografija lokala
-
-- `assets/img/papagayo-neon.jpg` — neonski napis Papagayo, javna stran MyNight: <https://mynight.media.si/venue/papagayo-bar/>. Fotografija lokala; uporabljena za predlog in se lahko zamenja z boljšo fotografijo naročnika.
+Fotografije so uporabljene zgolj za interni predlog. Avtorske pravice ostajajo pri avtorjih oziroma naročniku; pred javno objavo je potrebno pisno dovoljenje.
 
 ## Pisave
 

@@ -15,7 +15,7 @@ Brezplačen prvi predlog spletne strani za **Papagayo Cocktail Bar & Choco**, Go
 | --- | --- |
 | ![Mobilna izkušnja](docs/mobile.jpg) | ![Obisk](docs/obisk.jpg) |
 
-> **To je predlog, ne uradna stran lokala.** Fotografije hrane in pijače so nadomestne (Unsplash), dokler jih ne zamenjamo s fotografijami lokala. Podatke o obratovanju, družbenih omrežjih in meniju je pred objavo treba potrditi.
+> **To je predlog, ne uradna stran lokala.** Fotografije so iz javnih virov (Google Maps, MyNight/Facebook) in prikazujejo lokal; pred objavo je treba potrditi avtorstvo in jih po možnosti zamenjati z originali naročnika. Podatke o obratovanju, družbenih omrežjih in meniju je pred objavo treba potrditi.
 
 ## Kaj je v predlogu
 
@@ -51,7 +51,7 @@ Viri:
 1. **Delovni čas** — javni viri se ne ujemajo glede nedelje in zaprtja ob sobotah; uporabljen je podatek Malcajta.
 2. **Instagram ročaj** — `@papagayoandchoco` je predlog na podlagi javnih omemb; povezavo potrditi.
 3. **Meni in cene** — stran prikazuje kategorije, ne izmišljenih jedi ali cen.
-4. **Fotografije** — zamenjati nadomestne fotografije s fotografijami lokala; neonska fotografija je iz javnega vira (MyNight).
+4. **Fotografije** — potrditi avtorstvo in pravice za fotografije iz javnih virov; po možnosti uporabiti originale naročnika.
 5. **Pravni podatki** — v tem predlogu ni matične številke, davčne številke ali uradnega naziva podjetja.
 
 ## Zagon
@@ -93,8 +93,7 @@ kavarna-papagayo/
 
 ## Fotografije in licence
 
-- Neonska fotografija: javni vir MyNight (fotografija lokala).
-- Nadomestne fotografije: Unsplash. Podrobnosti: [`docs/image-credits.md`](docs/image-credits.md).
+- Fotografije lokala: javni viri Google Maps in MyNight/Facebook. Podrobnosti: [`docs/image-credits.md`](docs/image-credits.md).
 - Pisave: SIL Open Font License; datoteke v `assets/fonts/`.
 
 ## Lastništvo
