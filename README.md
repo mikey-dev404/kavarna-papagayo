@@ -75,7 +75,7 @@ kavarna-papagayo/
 ├── assets/
 │   ├── css/fonts.css, style.css
 │   ├── js/main.js
-│   ├── fonts/                  # Bricolage Grotesque, DM Sans, Instrument Serif + OFL
+│   ├── fonts/                  # Pacifico, Bricolage Grotesque, DM Sans + OFL
 │   └── img/                    # mark, fotografije, OG
 ├── docs/                       # predstavitev in obrazložitve
 ├── robots.txt

@@ -464,3 +464,48 @@ body.nav-open .brand__sub{color:var(--neon)}
   .arch--cocktail{transform:rotate(1deg)}
   .arch--dessert{transform:rotate(-.8deg)}
 }
+
+/* =========================================================
+   REAL LOGO + SCRIPT TYPE MATCHING THE NEON LETTERING
+   ========================================================= */
+:root{--script:'Pacifico','Brush Script MT',cursive}
+.brand{
+  background:var(--jungle);
+  padding:5px 9px;
+  border-radius:4px;
+  box-shadow:4px 4px 0 var(--pink-ink);
+}
+.brand__logo{height:44px;width:auto;display:block}
+.brand--footer{background:transparent;box-shadow:none;padding:0}
+.brand--footer .brand__logo{height:50px}
+.hero h1,.section h2,.events h2,.night h2,.visit h2,.reason h3,.menu-card h3{
+  font-family:var(--script);
+  font-weight:400;
+  letter-spacing:-.01em;
+}
+.hero h1{
+  font-size:clamp(3rem,4.9vw,4.5rem);
+  line-height:1.03;
+  letter-spacing:-.005em;
+}
+.hero h1 em,.section h2 em,.events h2 em,.night h2 em,.visit h2 em{
+  font-family:var(--script);
+  font-style:normal;
+  font-weight:400;
+  letter-spacing:-.005em;
+}
+.section h2,.events h2,.night h2,.visit h2{
+  font-size:clamp(2.25rem,3.8vw,3.35rem);
+  line-height:1.12;
+}
+.reason h3{font-size:23px;line-height:1.12}
+.menu-card h3{font-size:24px;line-height:1.12}
+@media (max-width:940px){
+  .hero h1{font-size:clamp(2.9rem,8vw,4rem)}
+}
+@media (max-width:640px){
+  .brand__logo{height:36px}
+  .brand{padding:4px 7px}
+  .hero h1{font-size:clamp(2.55rem,11vw,3.25rem);line-height:1.04}
+  .section h2,.events h2,.night h2,.visit h2{font-size:clamp(2rem,8.5vw,2.7rem)}
+}

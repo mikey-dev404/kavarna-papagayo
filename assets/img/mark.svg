@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Papagayo">
-  <circle cx="32" cy="34" r="24" fill="#00e5f0"/>
-  <path d="M34 11c2-6 8-8 14-5-2 7-7 10-14 5Z" fill="#0b3b2e"/>
-  <path d="M29 13c-4-4-10-4-14 0 4 4 10 4 14 0Z" fill="#d7f45a"/>
-  <path d="M50 34c7 0 10 3 10 7-6 1-10-1-12-5Z" fill="#ff4f9a"/>
-  <circle cx="25" cy="29" r="3" fill="#0b3b2e"/>
-  <path d="M27 42c5 4 10 4 14 0" fill="none" stroke="#0b3b2e" stroke-width="2" stroke-linecap="round"/>
-</svg>
