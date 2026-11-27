@@ -2,24 +2,26 @@
 
 ## Fotografije lokala
 
-V predlogu so **samo fotografije lokala** iz javnih virov. Pred objavo je treba potrditi avtorstvo in pravice ter jih po možnosti zamenjati z originali naročnika.
+Vse fotografije so s Facebook strani lokala **Papagayo Cocktail Bar & Choco**:
 
-| Datoteka | Vir |
+<https://www.facebook.com/PapagayoMaribor/photos/>
+
+| Datoteka | Vsebina |
 | --- | --- |
-| `assets/img/papagayo-interior.jpg` | Google Maps — fotografija lokala Papagayo, posneta avg. 2019 |
-| `assets/img/papagayo-choco.jpg` | Izrez fotografije lokala (Google Maps) |
-| `assets/img/papagayo-table.jpg` | Izrez fotografije lokala (Google Maps) |
-| `assets/img/papagayo-lights.jpg` | Izrez fotografije lokala (Google Maps) |
-| `assets/img/papagayo-neon.jpg` | MyNight / Facebook profil PapagayoMaribor |
+| `assets/img/fb-pancakes.jpg` | Palačinke s smetano in čokolado |
+| `assets/img/fb-food.jpg` | Hrana — ocvrta jed s prilogami |
+| `assets/img/fb-table.jpg` | Miza s hrano in sladicami |
+| `assets/img/fb-choco-menu.jpg` | Choco plošče — jedilnik |
+| `assets/img/fb-choco-dessert.jpg` | Čokoladna sladica |
+| `assets/img/papagayo-neon.jpg` | Neonski napis Papagayo (profilna fotografija strani) |
+| `assets/img/logo-papagayo-neon.jpg` | Izrez neona za glavo strani |
+| `assets/img/favicon-papagayo.png` | Profilna fotografija strani |
 
-- Google Maps: <https://www.google.com/maps/search/?api=1&query=Papagayo+Cocktail+Bar+%26+Choco,+Gosposka+ulica+6,+2000+Maribor>
-- MyNight: <https://mynight.media.si/venue/papagayo-bar/>
-- Facebook: <https://www.facebook.com/PapagayoMaribor/>
-
-Fotografije so uporabljene zgolj za interni predlog. Avtorske pravice ostajajo pri avtorjih oziroma naročniku; pred javno objavo je potrebno pisno dovoljenje.
+Pred javno objavo je treba potrditi avtorstvo in pravice ter po možnosti uporabiti originale naročnika. Fotografije so uporabljene zgolj za ta predlog.
 
 ## Pisave
 
+- **Pacifico** — SIL Open Font License 1.1, `assets/fonts/OFL-Pacifico.txt`.
 - **Bricolage Grotesque** — SIL Open Font License 1.1, `assets/fonts/OFL-Bricolage.txt`.
 - **DM Sans** — SIL Open Font License 1.1, `assets/fonts/OFL-DMSans.txt`.
 - **Instrument Serif** — SIL Open Font License 1.1, `assets/fonts/OFL-InstrumentSerif.txt`.
